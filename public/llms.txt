@@ -1,0 +1,23 @@
+# PeopleOS
+
+PeopleOS is a public-facing marketing website and AI people intelligence ecosystem positioned as "The Company Brain".
+
+## Core pages
+- /platform
+- /platform/acquire
+- /solutions
+- /use-cases
+- /resources
+- /about
+- /pricing
+- /contact
+
+## Available system
+- Acquire: recruitment and onboarding intelligence. Available.
+
+## In-development systems
+- Engage
+- Grow
+- Foresight
+- Knowledge
+- Trust

@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function NotFound(){return <section className="page-hero" style={{minHeight:"65vh",display:"grid",placeItems:"center"}}><div className="container" style={{textAlign:"center"}}><p className="eyebrow" style={{justifyContent:"center"}}>404 · Page not found</p><h1>This page is not in the EmplyrOS map.</h1><p className="page-description" style={{margin:"20px auto"}}>Return to the website or explore the EmplyrOS platform.</p><Link className="button" href="/">Return home</Link></div></section>}

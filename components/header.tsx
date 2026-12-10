@@ -209,7 +209,7 @@ export function Header() {
           <Link href="/pricing">Pricing</Link>
         </nav>
         <div className="nav-actions">
-          <Link href="/contact" className="nav-contact">Contact</Link>
+          <Link href="/contact" className="nav-contact">Ask an expert</Link>
           <Link href="/book-demo" className="button button-small">Book a demo</Link>
         </div>
         <MobileNavigation />

@@ -44,7 +44,7 @@ export function PageHero({ eyebrow, title, description, action = true }: { eyebr
         <p className="eyebrow">{eyebrow}</p>
         <h1>{title}</h1>
         <p className="page-description">{description}</p>
-        {action && <div className="hero-actions"><Link href="/book-demo" className="button">Book a demo <ArrowRight size={16} /></Link><Link href="/contact" className="button button-ghost">Talk to us</Link></div>}
+        {action && <div className="hero-actions"><Link href="/book-demo" className="button">Book a demo <ArrowRight size={16} /></Link><Link href="/contact" className="button button-ghost">Ask an expert</Link></div>}
       </div>
     </section>
   );

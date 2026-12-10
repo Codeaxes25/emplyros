@@ -260,3 +260,138 @@ export const useCases = [
   { slug: "skills-intelligence", name: "Skills Intelligence", summary: "Understand capability across roles, teams and programmes." },
   { slug: "organisational-knowledge", name: "Organisational Knowledge", summary: "Preserve decisions, policies and institutional memory." },
 ] as const;
+
+export const blogArticles = [
+  {
+    slug: "what-is-people-intelligence",
+    title: "What Is People Intelligence?",
+    summary: "A practical definition of people intelligence and how it differs from simply collecting HR data.",
+    intro: "People intelligence is the careful use of relevant workforce and organisational context to help people make better-informed decisions. It connects information to a real question, while keeping interpretation and accountability visible.",
+    sections: [
+      { heading: "Start with a decision, not a dashboard", body: "A useful people insight begins with a question: where is hiring getting stuck, what capability does a team need, or which employee process needs attention? The question helps determine which information is relevant and what should remain out of scope." },
+      { heading: "Connect context responsibly", body: "A headcount figure, survey response or skills profile rarely explains itself. Teams need definitions, timing, ownership and the surrounding organisational context to interpret information carefully." },
+      { heading: "Keep people accountable", body: "Analysis can inform a conversation, but it should not silently become an instruction. Make the evidence, limitations and decision owner clear, especially when an action could affect an employee or candidate." },
+    ],
+  },
+  {
+    slug: "how-ai-is-transforming-recruitment-in-india",
+    title: "How AI Is Transforming Recruitment in India",
+    summary: "Where AI-assisted hiring can support recruiters, and the checks that keep hiring decisions accountable.",
+    intro: "Recruitment teams in India work across varied role types, locations and applicant volumes. AI-assisted tools can help organise repetitive steps, but useful adoption starts by identifying the workflow and keeping human review at the centre.",
+    sections: [
+      { heading: "Focus automation on repeatable work", body: "Drafting role content, organising candidate information and coordinating stages are possible areas to assess. Teams should confirm that the tool fits the actual process and does not add another disconnected step." },
+      { heading: "Use job-related criteria", body: "Define relevant skills and experience before screening. Review whether the criteria are necessary for the role and whether the system presents evidence in a way recruiters can inspect." },
+      { heading: "Measure quality, not just speed", body: "Consider consistency, candidate communication, recruiter workload and review quality alongside time. Keep a route for recruiters to question outputs and make the final progression decision." },
+    ],
+  },
+  {
+    slug: "ai-resume-screening-how-it-works",
+    title: "AI Resume Screening: How It Works",
+    summary: "Understand parsing, role matching and recruiter review in a responsible resume-screening workflow.",
+    intro: "Resume-screening software typically extracts information from application documents and organises it against role criteria. The result is a starting point for human review, not a complete account of a candidate's ability.",
+    sections: [
+      { heading: "Prepare clear role criteria", body: "Separate essential qualifications from preferences and write criteria in job-related terms. Criteria that are vague or unrelated to the work can make screening less useful." },
+      { heading: "Treat extracted information as fallible", body: "Resume formats, language and career histories vary. Recruiters should be able to inspect source information, correct extraction errors and consider relevant context not captured by a structured field." },
+      { heading: "Keep review and communication human", body: "Use the organised view to support consistent discussion. Provide appropriate candidate communication, retain human ownership of progression and periodically check the process for unfair outcomes." },
+    ],
+  },
+  {
+    slug: "traditional-hr-software-vs-people-intelligence",
+    title: "Traditional HR Software vs People Intelligence",
+    summary: "Compare operational record-keeping with a context-led approach to people decisions.",
+    intro: "HR software can record transactions and support administrative workflows. People intelligence builds on relevant information by connecting it to the questions, context and decisions that teams need to handle.",
+    sections: [
+      { heading: "Systems of record are foundational", body: "Accurate employee records, payroll data and leave processes are essential operational capabilities. A people-intelligence layer does not remove the need for reliable source systems." },
+      { heading: "Context connects separate workflows", body: "When appropriate information is connected, teams can spend less time reconstructing context across tools. The purpose is to support a specific process, not to collect every available data point." },
+      { heading: "Choose based on the work", body: "Assess data quality, integration needs, user roles, security and the decisions being supported. Product labels alone do not establish that a platform is right for an organisation." },
+    ],
+  },
+  {
+    slug: "how-indian-startups-can-improve-hiring",
+    title: "How Indian Startups Can Improve Hiring",
+    summary: "A focused hiring framework for founders and small teams balancing speed with consistent evaluation.",
+    intro: "Startups often need to hire while responsibilities and priorities are changing. A small amount of process clarity can help founders and interviewers coordinate without making every role feel identical.",
+    sections: [
+      { heading: "Write down the reason for the role", body: "Connect the role to a business need, expected responsibilities and the outcomes the new hire will own. This makes prioritisation and candidate conversations more concrete." },
+      { heading: "Agree on essential criteria early", body: "Identify the skills and evidence that matter before reviewing applications. Invite interviewers to assess distinct areas rather than asking everyone to make an unstructured overall judgement." },
+      { heading: "Make the candidate journey clear", body: "Set expectations for stages, owners and follow-up. After each hire, review where coordination worked and what should change for the next search." },
+    ],
+  },
+  {
+    slug: "the-future-of-talent-acquisition-in-india",
+    title: "The Future of Talent Acquisition in India",
+    summary: "How connected workflows, structured evaluation and candidate experience can shape modern recruiting.",
+    intro: "Talent acquisition continues to evolve as teams adopt new tools and compete for specialised skills. Sustainable progress depends on combining efficient coordination with clear criteria and respectful candidate experiences.",
+    sections: [
+      { heading: "Recruitment is a connected journey", body: "Role planning, sourcing, assessment, interview scheduling and onboarding hand-offs affect one another. Teams benefit from understanding where information is repeated or lost between stages." },
+      { heading: "Technology should make review clearer", body: "Automation can support administrative work and organise evidence, but recruiters need visibility into how information is presented and the ability to challenge an output." },
+      { heading: "Candidate trust is part of process quality", body: "Communicate stages and expectations, protect personal information and make timely follow-up part of the hiring workflow—not an afterthought." },
+    ],
+  },
+  {
+    slug: "reducing-employee-attrition-with-people-analytics",
+    title: "Reducing Employee Attrition with People Analytics",
+    summary: "Use workforce information to ask better retention questions without turning signals into individual predictions.",
+    intro: "People analytics can help organisations examine workforce patterns and decide where to learn more. Attrition is influenced by many factors, so analysis should support thoughtful inquiry rather than label individuals or promise predictions.",
+    sections: [
+      { heading: "Define the question and measure", body: "Clarify what attrition measure is being examined, the time period and which employee groups are in scope. Inconsistent definitions make comparisons difficult." },
+      { heading: "Interpret patterns with context", body: "Organisational changes, role mix and data coverage can influence a pattern. A relationship in the data does not by itself explain why an employee may leave." },
+      { heading: "Use findings to improve support", body: "Discuss team-level themes with appropriate leaders, protect privacy and decide on supportive actions. Avoid treating a model score as a conclusion about an employee's intentions." },
+    ],
+  },
+  {
+    slug: "understanding-workforce-intelligence",
+    title: "Understanding Workforce Intelligence",
+    summary: "A guide to connecting capacity, skills and organisational priorities for better planning conversations.",
+    intro: "Workforce intelligence brings relevant information about people, roles and capability into planning discussions. Its value depends on clear assumptions and a link to the business question being considered.",
+    sections: [
+      { heading: "Look beyond headcount", body: "Capacity and workforce needs can involve skills, locations, timing, role design and operational constraints. Headcount alone may not describe the capability needed to deliver a plan." },
+      { heading: "Make assumptions visible", body: "Planning scenarios should show their time horizon, data sources and assumptions. This allows leaders to compare options and understand what could change the result." },
+      { heading: "Revisit plans as conditions change", body: "Workforce plans are not static forecasts. Assign owners to review them as business priorities, availability and organisational context evolve." },
+    ],
+  },
+  {
+    slug: "why-employee-engagement-matters",
+    title: "Why Employee Engagement Matters",
+    summary: "Build a respectful feedback loop that connects employee listening to context and visible follow-up.",
+    intro: "Employee engagement work is most credible when people understand why feedback is being requested and what the organisation will do with it. Listening without follow-up can weaken trust.",
+    sections: [
+      { heading: "Ask with purpose", body: "Choose questions that relate to a real decision or improvement area. Explain who will review responses, how they will be handled and whether participation is optional." },
+      { heading: "Read themes carefully", body: "Feedback may reflect different experiences across teams and roles. Consider participation, timing and context before interpreting a pattern." },
+      { heading: "Close the loop", body: "Share what was heard, what will change and what cannot change right now. Give owners and timelines where possible, then revisit progress." },
+    ],
+  },
+  {
+    slug: "how-ai-can-help-hr-teams-decide",
+    title: "How AI Can Help HR Teams Decide",
+    summary: "Practical boundaries for using AI to organise information while preserving HR judgement and accountability.",
+    intro: "AI can help HR teams sort information, find relevant material and prepare routine workflow steps. It should not obscure the evidence or replace the accountable person who interprets a sensitive people issue.",
+    sections: [
+      { heading: "Choose an appropriate task", body: "Start with a bounded workflow and assess whether AI is needed. Administrative support and retrieval are different from making a recommendation about an employee." },
+      { heading: "Keep sources and limitations visible", body: "Users need to understand where information came from, what may be missing and when a result needs correction or escalation." },
+      { heading: "Establish human review", body: "Set clear owners, approval points and ways to challenge outputs. Review the process over time, including access, quality and potential unequal effects." },
+    ],
+  },
+  {
+    slug: "what-is-skills-intelligence",
+    title: "What Is Skills Intelligence?",
+    summary: "How organisations can make skills information useful for roles, development and workforce planning.",
+    intro: "Skills intelligence is a structured view of capabilities and how they relate to work. It helps people discuss current strengths and development needs when the information is relevant, current and understandable.",
+    sections: [
+      { heading: "Build a shared skills vocabulary", body: "Define skills in a way employees and managers can recognise, and distinguish between a skill, a proficiency level and evidence of experience." },
+      { heading: "Connect skills to real work", body: "Relate capability to role expectations, projects and learning opportunities. A profile that is never used in a conversation can quickly become outdated." },
+      { heading: "Let people review their information", body: "Provide clear ownership and correction paths. Skills data should support development and planning conversations, not be treated as a complete measure of a person's potential." },
+    ],
+  },
+  {
+    slug: "building-a-data-driven-hr-strategy",
+    title: "Building a Data-Driven HR Strategy",
+    summary: "A grounded approach to selecting HR measures and connecting them to organisational priorities.",
+    intro: "A data-informed HR strategy begins with priorities and good definitions. Collecting more metrics is not enough; teams need to know which decisions the measures are intended to support.",
+    sections: [
+      { heading: "Connect measures to priorities", body: "Identify the organisational outcome and the people process that contributes to it. Choose measures that illuminate the process rather than those that are simply easy to count." },
+      { heading: "Build trust in the information", body: "Clarify definitions, data owners, update frequency and limitations. Ensure that access and use are appropriate for the information involved." },
+      { heading: "Use review to improve action", body: "Bring measures into a regular discussion with decision owners. Record interpretations and actions, and update the strategy when assumptions or priorities change." },
+    ],
+  },
+] as const;

@@ -1,10 +1,67 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import Link from "next/link";
-import { PageHero, Breadcrumbs, CTA } from "@/components/site-primitives";
+import { notFound } from "next/navigation";
+import { ArrowRight } from "lucide-react";
+import { Breadcrumbs, CTA, PageHero } from "@/components/site-primitives";
+import { blogArticles } from "@/lib/site";
 import { createPageMetadata } from "@/lib/seo";
-const titles=["What Is People Intelligence?","How AI Is Transforming Recruitment in India","AI Resume Screening: How It Works","Traditional HR Software vs People Intelligence","How Indian Startups Can Improve Hiring","The Future of Talent Acquisition in India","Reducing Employee Attrition with People Analytics","Understanding Workforce Intelligence","Why Employee Engagement Matters","How AI Can Help HR Teams Decide","What Is Skills Intelligence?","Building a Data-Driven HR Strategy"];
-const slugs=titles.map(title=>title.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/-$/,""));
-export function generateStaticParams(){return slugs.map(slug=>({slug}))}
-export async function generateMetadata({params}:{params:Promise<{slug:string}>}):Promise<Metadata>{const {slug}=await params;const i=slugs.indexOf(slug);if(i<0)return {title:"Article not found",robots:{index:false,follow:false}};return createPageMetadata({title:titles[i],description:`A practical guide to ${titles[i].replace(/\?$/,"").toLowerCase()} for Indian organisations.`,path:`/resources/blog/${slug}`,keywords:[titles[i].replace(/\?$/,""),"people intelligence India","HR technology"],openGraphType:"article"})}
-export default async function Article({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const i=slugs.indexOf(slug);if(i<0)return notFound();const title=titles[i];return <><PageHero eyebrow="People intelligence guide" title={<>{title}</>} description="A practical, context-led overview for people leaders and growing organisations."/><section className="section"><div className="container"><Breadcrumbs items={[{label:"Home",href:"/"},{label:"Resources",href:"/resources"},{label:"Blog",href:"/resources/blog"},{label:title}]}/><article style={{maxWidth:"760px",margin:"auto"}}><p className="section-lead">People intelligence is the practical use of organisational context to help leaders make clearer decisions about hiring, employee experience, skills and workforce strategy.</p><h2>Start with the decision</h2><p>Strong people intelligence begins by defining the decision it should support. A hiring team needs candidate and role context. A people leader may need retention signals. A workforce planning team may need capability and headcount context.</p><h2>Connect information, not just tools</h2><p>When people information is fragmented, teams spend time interpreting inconsistent records rather than acting. A connected approach preserves context across workflows while keeping appropriate access controls and human review.</p><h2>Keep human oversight visible</h2><p>AI-assisted workflows should be explainable and reviewable. People decisions remain accountable to responsible organisational leaders, and any implementation should be assessed for the specific use case.</p><h2>Related EmplyrOS areas</h2><p>For recruitment workflows, explore <Link className="text-link" href="/platform/acquire">Hirenza</Link>. For broader product context, visit <Link className="text-link" href="/platform">the EmplyrOS platform</Link>.</p></article></div></section><CTA/></>}
+
+export function generateStaticParams() {
+  return blogArticles.map(({ slug }) => ({ slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const article = blogArticles.find((item) => item.slug === slug);
+  if (!article) return { title: "Article not found", robots: { index: false, follow: false } };
+  return createPageMetadata({
+    title: article.title,
+    description: article.summary,
+    path: `/resources/blog/${article.slug}`,
+    keywords: [article.title.replace(/\?$/, ""), "people intelligence India", "HR technology"],
+    openGraphType: "article",
+  });
+}
+
+export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const article = blogArticles.find((item) => item.slug === slug);
+  if (!article) notFound();
+
+  return (
+    <>
+      <PageHero
+        eyebrow="EmplyrOS · People intelligence guide"
+        title={<>{article.title}</>}
+        description={article.summary}
+      />
+      <section className="section">
+        <div className="container">
+          <Breadcrumbs items={[
+            { label: "Home", href: "/" },
+            { label: "Resources", href: "/resources" },
+            { label: "Blog", href: "/resources/blog" },
+            { label: article.title },
+          ]} />
+          <article className="article-content">
+            <p className="article-lead">{article.intro}</p>
+            {article.sections.map((section, index) => (
+              <section key={section.heading}>
+                <p className="article-section-number">0{index + 1} / FIELD NOTE</p>
+                <h2>{section.heading}</h2>
+                <p>{section.body}</p>
+              </section>
+            ))}
+            <aside className="article-next-step">
+              <p className="eyebrow">Continue exploring</p>
+              <h2>Bring this thinking into a real people workflow.</h2>
+              <p>Explore practical use cases and see how EmplyrOS approaches connected, human-led people processes.</p>
+              <Link className="text-link" href="/use-cases">Explore EmplyrOS use cases <ArrowRight size={15} /></Link>
+            </aside>
+          </article>
+        </div>
+      </section>
+      <CTA />
+    </>
+  );
+}

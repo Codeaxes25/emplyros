@@ -1,6 +1,38 @@
 import Link from "next/link";
 import { PageHero, Breadcrumbs } from "@/components/site-primitives";
+import { blogArticles } from "@/lib/site";
 import { createPageMetadata } from "@/lib/seo";
-export const metadata=createPageMetadata({title:"People Intelligence Blog",description:"Original articles on AI recruitment, people analytics, workforce planning and organisational intelligence.",path:"/resources/blog",keywords:["AI HR blog India","people analytics articles","AI recruitment insights"]});
-const articles=["What Is People Intelligence?","How AI Is Transforming Recruitment in India","AI Resume Screening: How It Works","Traditional HR Software vs People Intelligence","How Indian Startups Can Improve Hiring","The Future of Talent Acquisition in India","Reducing Employee Attrition with People Analytics","Understanding Workforce Intelligence","Why Employee Engagement Matters","How AI Can Help HR Teams Decide","What Is Skills Intelligence?","Building a Data-Driven HR Strategy"];
-export default function Blog(){return <><PageHero eyebrow="Blog" title={<>People intelligence, explained.</>} description="Useful perspectives for founders, HR leaders and talent teams."/><section className="section"><div className="container"><Breadcrumbs items={[{label:"Home",href:"/"},{label:"Resources",href:"/resources"},{label:"Blog"}]}/><div className="content-grid">{articles.map((title,i)=><Link className="feature-block" href={`/resources/blog/${title.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/-$/,"")}`} key={title}><small style={{color:"var(--purple)"}}>People intelligence · Article {i+1}</small><h3 style={{marginTop:"18px"}}>{title}</h3><p>Practical context for organisations navigating connected people decisions.</p><span className="text-link">Read article →</span></Link>)}</div></div></section></>}
+
+export const metadata = createPageMetadata({
+  title: "People Intelligence Blog",
+  description: "Original articles on AI recruitment, people analytics, workforce planning and organisational intelligence.",
+  path: "/resources/blog",
+  keywords: ["AI HR blog India", "people analytics articles", "AI recruitment insights"],
+});
+
+export default function Blog() {
+  return (
+    <>
+      <PageHero
+        eyebrow="Blog"
+        title={<>People intelligence, explained.</>}
+        description="Practical perspectives for founders, HR leaders and talent teams—grounded in clearer workflows, responsible use of data and human decision-making."
+      />
+      <section className="section">
+        <div className="container">
+          <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Resources", href: "/resources" }, { label: "Blog" }]} />
+          <div className="content-grid">
+            {blogArticles.map((article, index) => (
+              <Link className="feature-block" href={`/resources/blog/${article.slug}`} key={article.slug}>
+                <small className="article-index">PEOPLE INTELLIGENCE · {String(index + 1).padStart(2, "0")}</small>
+                <h3>{article.title}</h3>
+                <p>{article.summary}</p>
+                <span className="text-link">Read article →</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

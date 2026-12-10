@@ -148,7 +148,7 @@ export function MobileNavigation() {
           </details>
           <Link href="/about" onClick={close}>About</Link>
           <Link href="/pricing" onClick={close}>Pricing</Link>
-          <Link href="/contact" onClick={close}>Contact</Link>
+          <Link href="/contact" className="mobile-expert-link" onClick={close}>Ask an expert</Link>
         </nav>
         <div className="mobile-drawer-footer">
           <p>One connected intelligence.</p>
